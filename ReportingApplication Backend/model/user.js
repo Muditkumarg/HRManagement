@@ -1,0 +1,68 @@
+const mongoose = require("mongoose");
+const userSchema = new mongoose.Schema({
+    firstName: {
+        type: String,
+  
+    },
+    lastName: {
+        type: String,
+       
+    },
+
+    email: {
+        type: String,
+ 
+    },
+
+    phone: {
+        type:String,
+        
+    },
+
+    password: {
+        type: String,
+     
+    },
+    conpassword:{
+        type:String,
+       
+    }
+
+}
+)
+const userData = mongoose.model("mydata", userSchema);
+
+
+const empSchema = new mongoose.Schema({
+    name:{
+        type:String,
+        required:true,
+    },
+    email:{
+        type:String,
+        required:true
+    },
+    phone:{
+        type:String,
+        required:true
+        
+    },
+    address:{
+        type:String,
+        required:true
+    },
+    department:{
+        type: String,
+        required:true
+    },
+    company:{
+        type:String,
+        required:true
+    }
+
+})
+const empData = mongoose.model("EmployeeData", empSchema);
+
+
+
+module.exports = {userData, empData};
